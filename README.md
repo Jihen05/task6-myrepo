@@ -8,7 +8,7 @@ Vous retrouverez tout ce que vous avez appris pendant les séances : `express.Ro
 ## 1- Installation
 
 ```bash
-cd movies-to-mongo
+cd task6-movie-api-files
 npm install
 ```
 
