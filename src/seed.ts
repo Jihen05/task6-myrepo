@@ -159,18 +159,17 @@ console.log(`Inserted ${insertedMovies.length} movies into the database.`);
 // 3 - TODO (Task 6 - step 8): create the first admin account.
 // Nobody can become admin through /api/auth/register (role is forced to "user"),
 // and /api/users is admin-only... so the first admin is created here, by the seed.
-//
-//   import { userModel } from "./models/users.models.js";
-//   import { hashPassword } from "./utils/password.js";
-//
-//   await userModel.deleteMany({});
-//   await userModel.create({
-//     name: "Admin",
-//     email: "admin@miniflix.dev",
-//     password: await hashPassword("Admin1234!"), // hashed, like every password
-//     role: "admin",
-//   });
-//   console.log("Admin created: admin@miniflix.dev / Admin1234!");
+import { userModel } from "./models/users.models.js";
+import { hashPassword } from "./utils/password.js";
+
+await userModel.deleteMany({});
+await userModel.create({
+  name: "Admin",
+  email: "admin@miniflix.dev",
+  password: await hashPassword("Admin1234!"), // hashed, like every password
+  role: "admin",
+});
+console.log("Admin created: admin@miniflix.dev / Admin1234!");
 
 
 await mongoose.disconnect();

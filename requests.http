@@ -3,10 +3,10 @@
 ### After login, copy the token into @userToken / @adminToken below.
 
 @baseUrl = http://localhost:8081/api
-@userToken = paste-a-user-token-here
-@adminToken = paste-an-admin-token-here
-@movieId = paste-a-movie-id-here
-@userId = paste-a-user-id-here
+@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjJkMTk3ZThmMDBkZDI1YzhkYTFmYSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3NDQzOTkxLCJleHAiOjE3OTc0NDc1OTF9.DO-NxGsP0twHIdxuoQc4pcH_ZgmBtbvQGkcxrI_vjTQ
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjJkMWViODI4MmQyOTJiNzY3ODllMCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NzQ0NDA3OCwiZXhwIjoxNzk3NDQ3Njc4fQ.gxuscivlondPFe9JeWpdIMukGbkuetgpAnpNgbuLn_g
+@movieId = 6b22d269e8f00dd25c8da1fb
+@userId = 6b22d327e8f00dd25c8da1fe
 
 ### ===================== PUBLIC =====================
 

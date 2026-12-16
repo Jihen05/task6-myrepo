@@ -27,7 +27,12 @@ import { loginSchema, registerSchema } from "../utils/validation.js";
  *    controller (e.g. HttpError 409) to the errorHandler automatically.
  */
 export const register = async (req: Request, res: Response) => {
-  throw notImplemented("register controller");
+  const{value, error}=registerSchema.validate(req.body, { abortEarly: false });
+  if(error){
+    return res.status(400).json({ message: "Validation error.", errors: error.details.map(d=>d.message) });
+  }
+  const { user, token } = await registerUser(value);
+  res.status(201).json({ message: "User registered.", data: { user, token } });
 };
 
 /**
@@ -38,7 +43,12 @@ export const register = async (req: Request, res: Response) => {
  * TODO: same 3 steps as register, with loginSchema and loginUser(). Status 200.
  */
 export const login = async (req: Request, res: Response) => {
-  throw notImplemented("login controller");
+  const{value, error}=loginSchema.validate(req.body, { abortEarly: false });
+  if(error){
+    return res.status(400).json({ message: "Validation error.", errors: error.details.map(d=>d.message) });
+  }
+  const { user, token } = await loginUser(value);
+  res.status(200).json({ message: "Logged in.", data: { user, token } });
 };
 
 /**
@@ -53,9 +63,11 @@ export const login = async (req: Request, res: Response) => {
  *   3. If no user (deleted account) -> 404, else 200 with the user
  */
 export const me = async (req: Request, res: Response) => {
-  throw notImplemented("me controller");
+  const user = await getUserById(req.user!.id);
+  if(!user){
+    return res.status(404).json({ message: "User not found." });
+  }
+  res.status(200).json({ message: "Current user.", data: user });
 };
 
-// These imports are used by the code YOU will write above.
-// (Remove this line when you are done.)
-void [loginUser, registerUser, getUserById, loginSchema, registerSchema];
+

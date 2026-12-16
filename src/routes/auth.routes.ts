@@ -1,6 +1,7 @@
 import express from "express";
 import { login, me, register } from "../controllers/auth.controller.js";
 // TODO (Task 6 - step 7): import { authenticate } from "../middlewares/auth.middleware.js";
+import { authenticate } from "../middlewares/auth.middleware.js";
 
 // Mounted on /api/auth in app.ts
 const router = express.Router();
@@ -12,7 +13,6 @@ router.post("/register", register);
 router.post("/login", login);
 
 // GET /api/auth/me -> 200 IUser | 401 | 404   (any logged-in user: "user" or "admin")
-// TODO (Task 6 - step 7): router.get("/me", authenticate, me);
-router.get("/me", me);
+router.get("/me", authenticate, me);
 
 export default router;

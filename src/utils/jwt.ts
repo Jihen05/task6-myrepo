@@ -8,7 +8,7 @@
 //
 // Then uncomment the import below and complete the two functions.
 //
-// import jwt, { type SignOptions } from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 
 import { JWT_EXPIRES_IN, JWT_SECRET } from "../config.js";
 import { type AuthPayload } from "../types/auth.types.js";
@@ -30,7 +30,8 @@ import { notImplemented } from "./http-error.js";
  *   - jwt.sign adds "iat" (issued at) and "exp" (expiration) to the payload for you.
  */
 export function generateToken(payload: AuthPayload): string {
-  throw notImplemented("generateToken() in utils/jwt.ts");
+  if (!JWT_SECRET) throw new Error("JWT_SECRET is missing in .env");
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN as SignOptions["expiresIn"] });
 }
 
 /**
@@ -50,5 +51,7 @@ export function generateToken(payload: AuthPayload): string {
  *   - Don't catch the error here: let the `authenticate` middleware catch it and answer 401.
  */
 export function verifyToken(token: string): AuthPayload {
-  throw notImplemented("verifyToken() in utils/jwt.ts");
+  const decoded = jwt.verify(token, JWT_SECRET) as jwt.JwtPayload | string;
+  if (typeof decoded === "string") throw new Error("Invalid token payload");
+  return { id: decoded.id, role: decoded.role };
 }

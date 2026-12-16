@@ -10,7 +10,7 @@
 //
 // Then uncomment the import below and complete the two functions.
 //
-// import bcrypt from "bcrypt";
+import bcrypt from "bcrypt";
 
 import { notImplemented } from "./http-error.js";
 
@@ -33,7 +33,7 @@ export const SALT_ROUNDS = 10;
  *     event loop and freezes ALL the other requests while it computes.
  */
 export async function hashPassword(plainPassword: string): Promise<string> {
-  throw notImplemented("hashPassword() in utils/password.ts");
+  return await bcrypt.hash(plainPassword, SALT_ROUNDS);
 }
 
 /**
@@ -49,5 +49,5 @@ export async function hashPassword(plainPassword: string): Promise<string> {
  *   - Order matters: compare(PLAIN, HASH), not the opposite.
  */
 export async function comparePassword(plainPassword: string, hashedPassword: string): Promise<boolean> {
-  throw notImplemented("comparePassword() in utils/password.ts");
+  return await bcrypt.compare(plainPassword, hashedPassword);
 }

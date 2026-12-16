@@ -47,7 +47,13 @@ export interface AuthResult {
  * 💡 Tip: user.id is the string version of user._id (a Mongoose virtual).
  */
 export async function registerUser(input: RegisterInput): Promise<AuthResult> {
-  throw notImplemented("registerUser() in services/auth.service.ts");
+  const existingUser = await findUserByEmail(input.email);
+  if (existingUser) {
+    throw new HttpError(409, "Email already in use.");
+  }
+  const user=await insertUser({ ...input, role: "user" });
+  const token=generateToken({ id: user.id, role: user.role });
+  return { user, token };
 }
 
 /**
@@ -67,9 +73,15 @@ export async function registerUser(input: RegisterInput): Promise<AuthResult> {
  *   - Returning `user` is safe: the toJSON transform of the model removes the password.
  */
 export async function loginUser(input: LoginInput): Promise<AuthResult> {
-  throw notImplemented("loginUser() in services/auth.service.ts");
+  const user=await findUserByEmail(input.email, true);
+  if(!user){
+    throw new HttpError(401, "Invalid email or password.");
+  }
+  const isValid=await comparePassword(input.password, user.password);
+  if(!isValid){
+    throw new HttpError(401, "Invalid email or password.");
+  }
+  const token=generateToken({ id: user.id, role: user.role });
+  return { user, token };
 }
 
-// These imports are used by the code YOU will write above.
-// (Remove this line when you are done.)
-void [HttpError, comparePassword, generateToken, findUserByEmail, insertUser];

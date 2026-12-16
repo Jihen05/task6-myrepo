@@ -8,10 +8,9 @@ import {
   updateMovie,
 } from "../controllers/movies.controller.js";
 // TODO (Task 6): import { authenticate, hasRoles } from "../middlewares/auth.middleware.js";
-
+import { authenticate, hasRoles } from "../middlewares/auth.middleware.js";
 // Mounted on /api/movies in app.ts
 const router = express.Router();
-
 // ---------------------------------------------------------------------------
 // Task 6 - who can do what?
 //   PUBLIC  : search / browse movies (GET routes below)
@@ -32,14 +31,14 @@ router.get("/:id", findMovieById);
 
 // POST /api/movies -> 201 IMovie | 400 | 401 | 403
 // TODO (Task 6): router.post("/", authenticate, hasRoles("admin"), createMovie);
-router.post("/", createMovie);
+router.post("/", authenticate, hasRoles("admin"), createMovie);
 
 // PUT /api/movies/:id -> 200 IMovie | 400 | 401 | 403 | 404
 // TODO (Task 6): protect this route (admin only)
-router.put("/:id", updateMovie);
+router.put("/:id", authenticate, hasRoles("admin"), updateMovie);
 
 // DELETE /api/movies/:id -> 200 IMovie (the deleted movie) | 400 | 401 | 403 | 404
 // TODO (Task 6): protect this route (admin only)
-router.delete("/:id", deleteMovie);
+router.delete("/:id", authenticate, hasRoles("admin"), deleteMovie);
 
 export default router;

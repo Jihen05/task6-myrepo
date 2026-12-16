@@ -48,11 +48,14 @@ export const userUpdateSchema = Joi.object<IUserUpdate>({
 //                password (required, 8-72 chars).
 // ⚠️ Do NOT accept a "role" field here: anybody could register as "admin"!
 export const registerSchema = Joi.object({
-  // ...
+  name:Joi.string().min(2).max(50).required(),
+  email:Joi.string().trim().lowercase().email().required(),
+  password:Joi.string().min(8).max(72).required()
 });
 
 // Body of POST /api/auth/login
 // TODO (Task 6): email (required, valid email), password (required string)
 export const loginSchema = Joi.object({
-  // ...
+  email:Joi.string().trim().lowercase().email().required(),
+  password:Joi.string().min(8).max(72).required()
 });

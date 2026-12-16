@@ -38,7 +38,17 @@ import { verifyToken } from "../utils/jwt.js";
  *     valid! For a stricter check, load the user from the DB (getUserById) here.
  */
 export const authenticate = (req: Request, res: Response, next: NextFunction) => {
-  throw notImplemented("authenticate middleware");
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Authentication required." });
+  }
+  const token = header.slice(7); // remove "Bearer "
+  try {
+    req.user = verifyToken(token);
+  } catch {
+    return res.status(401).json({ message: "Invalid or expired token." });
+  }
+  next();
 };
 
 /**
@@ -62,9 +72,12 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
  */
 export const hasRoles = (...allowedRoles: Role[]) => {
   return (req: Request, res: Response, next: NextFunction) => {
-    throw notImplemented(`hasRoles(${allowedRoles.join(", ")}) middleware`);
+    if (!req.user) {
+      return res.status(401).json({ message: "Authentication required." });
+    }
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ message: "You are not allowed to do this." });
+    }
+    next();
   };
 };
-
-// Used by the code YOU will write above. (Remove this line when you are done.)
-void verifyToken;
